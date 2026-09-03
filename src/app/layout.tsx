@@ -24,7 +24,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(PERSON.siteUrl),
   title: {
-    default: 'Muhammad Zubair — Full-Stack Developer & AI Automation Engineer',
+    default: 'Muhammad Zubair | Full-Stack Developer & AI Automation Engineer',
     template: '%s | Muhammad Zubair',
   },
   description:
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: PERSON.siteUrl,
     siteName: 'Muhammad Zubair',
-    title: 'Muhammad Zubair — Full-Stack Developer & AI Automation Engineer',
+    title: 'Muhammad Zubair | Full-Stack Developer & AI Automation Engineer',
     description:
       'Full-stack web applications, AI-powered products, RAG systems, and automation workflows that replace busywork with intelligence.',
     images: [
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
         url: '/profile.png',
         width: 1024,
         height: 1024,
-        alt: 'Muhammad Zubair — Full-Stack Developer & AI Automation Engineer',
+        alt: 'Muhammad Zubair | Full-Stack Developer & AI Automation Engineer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Muhammad Zubair — Full-Stack Developer & AI Automation Engineer',
+    title: 'Muhammad Zubair | Full-Stack Developer & AI Automation Engineer',
     description:
       'Full-stack web applications, AI-powered products, and automation workflows that replace busywork with intelligence.',
     images: ['/profile.png'],
