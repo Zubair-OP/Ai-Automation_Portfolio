@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { FACTS } from '@/data/content'
 import { PERSON, TOOLS } from '@/lib/site'
@@ -61,12 +60,6 @@ export function About() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild variant="outline">
-              <a href={PERSON.resumePath} download>
-                <Download aria-hidden />
-                Download my CV
-              </a>
-            </Button>
             <Button asChild variant="outline">
               <a href={PERSON.github} target="_blank" rel="noopener noreferrer">See my GitHub</a>
             </Button>

@@ -1,11 +1,9 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import { SOLVED, type SolvedRequest } from '@/data/content'
-import { PERSON } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 // Each card hangs at its own angle; the swing keyframe rocks it around that angle.
@@ -57,21 +55,7 @@ function ChatCard({ item, index, hidden }: { item: SolvedRequest; index: number;
         tabIndex={hidden ? -1 : undefined}
         className="group -mt-[3px] block overflow-hidden rounded-[18px] border border-black/10 bg-[#efeae2] shadow-[0_2px_4px_rgba(0,0,0,0.06),0_28px_40px_-22px_rgba(20,20,20,0.45)] transition-transform duration-300 hover:-translate-y-0.5"
       >
-        <div className="flex items-center gap-2.5 bg-[#f0f2f5] px-3.5 py-2.5">
-          <Image
-            src={PERSON.photo}
-            alt=""
-            width={32}
-            height={32}
-            className="size-8 rounded-full object-cover object-[50%_28%]"
-          />
-          <div className="leading-tight">
-            <p className="text-[13px] font-semibold text-[#111b21]">{PERSON.name}</p>
-            <p className="text-[11px] text-[#667781]">online</p>
-          </div>
-        </div>
-
-        <div className="space-y-2 px-3 py-3.5 text-[13.5px] leading-snug text-[#111b21]">
+        <div className="space-y-2 px-3 pt-4 pb-3.5 text-[13.5px] leading-snug text-[#111b21]">
           <div className="ml-auto max-w-[86%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-2.5 pt-1.5 pb-1 shadow-[0_1px_0.5px_rgba(0,0,0,0.13)]">
             {item.you}
             <span className="mt-0.5 flex justify-end gap-1 text-[10.5px] text-[#667781]">

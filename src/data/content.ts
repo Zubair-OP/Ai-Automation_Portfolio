@@ -41,7 +41,7 @@ export const PROCESS = [
 export const FACTS = [
   { label: 'Experience', value: 'Frontend developer intern at DevelopersHub Corporation' },
   { label: 'Education', value: 'BS Computer Science, COMSATS University' },
-  { label: 'Freelance', value: 'Full-stack and AI projects for clients on Upwork' },
+  { label: 'Projects', value: '4 full-stack products launched in 2026' },
   { label: 'Hours', value: 'Overlaps with UK, EU and Gulf working hours' },
 ]
 

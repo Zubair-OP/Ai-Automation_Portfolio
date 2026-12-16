@@ -15,7 +15,6 @@ export const PERSON = {
   whatsappDisplay: '+92 349 5573970',
   // Paste your Upwork profile URL here to show it in the footer and contact block.
   upwork: '',
-  resumePath: '/Muhammad-Zubair-Resume.pdf',
   photo: '/zubi.jpeg',
   siteUrl: 'https://mzubair.dev',
 } as const
