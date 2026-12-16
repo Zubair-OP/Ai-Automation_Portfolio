@@ -84,7 +84,7 @@ export default async function CaseStudy({ params }: Params) {
       </header>
 
       <div className="wrap">
-        <ProjectCover project={p} priority sizes="(min-width: 1200px) 1140px, 100vw" className="enter rounded-3xl px-[6%] pt-[5%]" />
+        <ProjectCover project={p} priority sizes="(min-width: 1200px) 1140px, 100vw" aspect="aspect-[4/3] md:aspect-[16/9]" className="enter rounded-3xl" />
       </div>
 
       <div className="wrap grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-28">

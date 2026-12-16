@@ -1,5 +1,6 @@
 import { Hero } from '@/components/sections/Hero'
 import { Work } from '@/components/sections/Work'
+import { Solved } from '@/components/sections/Solved'
 import { Services } from '@/components/sections/Services'
 import { Process } from '@/components/sections/Process'
 import { About } from '@/components/sections/About'
@@ -20,6 +21,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <Hero />
       <Work />
+      <Solved />
       <Services />
       <Process />
       <About />

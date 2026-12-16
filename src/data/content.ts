@@ -77,3 +77,53 @@ export const FAQ = [
     a: 'You get 30 days of free fixes. After that I offer monthly support for updates, new features and monitoring, or I hand everything over to your team.',
   },
 ]
+
+/**
+ * "Problems I've already solved" — common client requests, each answered with a live project.
+ * These are example requests, not client quotes. `you` is what a visitor might ask, `me` is my reply.
+ */
+export interface SolvedRequest {
+  you: string
+  me: string
+  linkLabel: string
+  href: string
+}
+
+export const SOLVED: SolvedRequest[] = [
+  {
+    you: 'I need an AI chatbot trained on my business info that answers customers 24/7.',
+    me: 'I\u2019ve built that. My AI Client Assistant answers with live data and remembers every customer it talks to.',
+    linkLabel: 'See AI Client Assistant',
+    href: '/work/ai-client-assistant',
+  },
+  {
+    you: 'Can you build an online store where customers get answers before they leave the cart?',
+    me: 'Yes. Snitch is a full clothing store with an AI shopping assistant and a seller dashboard.',
+    linkLabel: 'See Snitch',
+    href: '/work/snitch',
+  },
+  {
+    you: 'Making invoices and chasing payments takes hours of my week.',
+    me: 'InvoicePilot turns one sentence into a tax-ready invoice and sends reminders until it\u2019s paid.',
+    linkLabel: 'See InvoicePilot AI',
+    href: '/work/invoicepilot',
+  },
+  {
+    you: 'I want a SaaS where users sign up, save their work and use AI features.',
+    me: 'Scriber AI does exactly that: accounts, an AI CV writer and ATS scoring, live on Vercel.',
+    linkLabel: 'See Scriber AI',
+    href: '/work/scriber-ai',
+  },
+  {
+    you: 'Can you automate our follow-ups so the team stops doing them by hand?',
+    me: 'Sure. InvoicePilot runs scheduled follow-ups on a job queue and stops the moment the client pays.',
+    linkLabel: 'See how it works',
+    href: '/work/invoicepilot',
+  },
+  {
+    you: 'I just need a fast website that brings enquiries to my WhatsApp.',
+    me: 'That\u2019s my Business website package: mobile-first, SEO set up and a WhatsApp button on every page.',
+    linkLabel: 'See services',
+    href: '/#services',
+  },
+]

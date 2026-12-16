@@ -164,3 +164,47 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hanging chats: the track scrolls forever, each card swings on its hook */
+@keyframes rail-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes hang-swing {
+  0%,
+  100% {
+    transform: rotate(var(--r));
+  }
+  50% {
+    transform: rotate(calc(var(--r) * -0.35));
+  }
+}
+.hanging-track {
+  animation: rail-scroll 60s linear infinite;
+}
+.hanging-item {
+  transform-origin: 50% 12px;
+  transform: rotate(var(--r));
+  animation: hang-swing 5s ease-in-out infinite;
+}
+.hanging-rail:hover .hanging-track,
+.hanging-rail:focus-within .hanging-track,
+.hanging-rail.is-paused .hanging-track,
+.hanging-rail.is-paused .hanging-item {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hanging-track {
+    animation: none;
+  }
+  .hanging-item {
+    animation: none;
+  }
+  .hanging-rail {
+    overflow-x: auto;
+  }
+}

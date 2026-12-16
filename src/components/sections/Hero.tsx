@@ -66,7 +66,7 @@ export function Hero() {
         style={{ animationDelay: '220ms' }}
         aria-label={`${lead.name} case study`}
       >
-        <ProjectCover project={lead} priority sizes="(min-width: 1024px) 580px, 100vw" frameAspect="aspect-[16/11]" className="rounded-3xl px-[8%] pt-[9%]" />
+        <ProjectCover project={lead} priority sizes="(min-width: 1024px) 580px, 100vw" aspect="aspect-[1/1] sm:aspect-[6/5]" className="rounded-3xl" />
       </Link>
     </section>
   )

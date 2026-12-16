@@ -40,7 +40,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'React 19', 'Node.js', 'Express', 'MongoDB', 'Redis', 'BullMQ', 'Stripe'],
     url: 'https://invoicepilot-ai-sigma.vercel.app/',
     repo: 'https://github.com/Zubair-OP/invoicepilot_ai',
-    cover: '/work/invoicepilot.png',
+    cover: '/work/invoicepilot.webp',
     tint: '#dcefe6',
   },
   {
@@ -65,7 +65,7 @@ export const PROJECTS: Project[] = [
     stack: ['MongoDB', 'Express', 'React', 'Node.js', 'LangChain', 'Groq API', 'SSE', 'Tailwind CSS'],
     url: 'https://backend-cohort-2-0-1-xbxh.onrender.com',
     repo: 'https://github.com/Zubair-OP/Backend---Cohort-2.0/tree/main/Snitch',
-    cover: '/work/snitch.png',
+    cover: '/work/snitch.webp',
     tint: '#f4e3b8',
   },
   {
@@ -90,7 +90,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'TypeScript', 'MongoDB', 'OpenAI API', 'Tailwind CSS'],
     url: 'https://scriber-ai.vercel.app/',
     repo: 'https://github.com/Zubair-OP/Scriber-Ai',
-    cover: '/work/scriber.png',
+    cover: '/work/scriber.webp',
     tint: '#f6e4dc',
   },
   {
