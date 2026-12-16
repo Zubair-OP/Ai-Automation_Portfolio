@@ -1,109 +1,85 @@
-import type { Metadata } from 'next'
-import { Instrument_Sans, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import { PERSON } from '@/lib/site'
+import { Navbar } from '@/components/Navbar'
+import { Footer } from '@/components/Footer'
 import './globals.css'
 
-const grotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-grotesk',
-  display: 'swap',
-})
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
 
-const instrument = Instrument_Sans({
-  subsets: ['latin'],
-  variable: '--font-instrument',
-  display: 'swap',
-})
-
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-})
+const title = 'Muhammad Zubair | Full-Stack Web Developer for Startups & Small Businesses'
+const description =
+  'Freelance full-stack web developer. I design and build fast websites, web apps and SaaS products with Next.js, React and Node.js, and add AI features when your product needs them.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(PERSON.siteUrl),
-  title: {
-    default: 'Muhammad Zubair | Full-Stack Developer & AI Automation Engineer',
-    template: '%s | Muhammad Zubair',
-  },
-  description:
-    'Muhammad Zubair builds full-stack web applications, AI-powered products, RAG systems, and intelligent automation workflows. React, Node.js, LangChain, n8n, and systems that ship.',
-  authors: [{ name: 'Muhammad Zubair', url: PERSON.github }],
-  creator: 'Muhammad Zubair',
+  title: { default: title, template: '%s | Muhammad Zubair' },
+  description,
+  applicationName: 'Muhammad Zubair',
+  authors: [{ name: PERSON.name, url: PERSON.siteUrl }],
+  creator: PERSON.name,
   keywords: [
-    'Full-Stack Developer',
-    'AI Automation Engineer',
-    'MERN Developer',
-    'AI Engineer',
-    'RAG systems',
-    'n8n automation',
-    'LangChain',
-    'React Developer',
-    'Node.js',
-    'Pakistan',
+    'freelance full-stack developer',
+    'Next.js developer',
+    'React developer',
+    'Node.js developer',
+    'SaaS MVP development',
+    'web app developer',
+    'website developer for small business',
+    'AI chatbot development',
+    'MERN stack developer Pakistan',
   ],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: PERSON.siteUrl,
-    siteName: 'Muhammad Zubair',
-    title: 'Muhammad Zubair | Full-Stack Developer & AI Automation Engineer',
-    description:
-      'Full-stack web applications, AI-powered products, RAG systems, and automation workflows that replace busywork with intelligence.',
-    images: [
-      {
-        url: '/profile.png',
-        width: 1024,
-        height: 1024,
-        alt: 'Muhammad Zubair | Full-Stack Developer & AI Automation Engineer',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Muhammad Zubair | Full-Stack Developer & AI Automation Engineer',
-    description:
-      'Full-stack web applications, AI-powered products, and automation workflows that replace busywork with intelligence.',
-    images: ['/profile.png'],
-  },
-  icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-  },
-  alternates: {
-    canonical: '/',
-  },
+  openGraph: { type: 'website', locale: 'en_US', url: '/', siteName: PERSON.name, title, description },
+  twitter: { card: 'summary_large_image', title, description },
+  icons: { icon: '/favicon.svg' },
+  alternates: { canonical: '/' },
 }
 
-export const viewport = {
-  themeColor: '#060708',
+export const viewport: Viewport = {
+  themeColor: '#f7f6f2',
   width: 'device-width',
   initialScale: 1,
 }
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: PERSON.name,
-  url: PERSON.siteUrl,
-  image: `${PERSON.siteUrl}/profile.png`,
-  jobTitle: PERSON.role,
-  email: PERSON.email,
-  address: { '@type': 'PostalAddress', addressLocality: 'Pakistan' },
-  sameAs: [PERSON.github, PERSON.linkedin],
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${PERSON.siteUrl}/#person`,
+      name: PERSON.name,
+      url: PERSON.siteUrl,
+      image: `${PERSON.siteUrl}${PERSON.photo}`,
+      jobTitle: PERSON.role,
+      email: `mailto:${PERSON.email}`,
+      address: { '@type': 'PostalAddress', addressCountry: 'PK' },
+      sameAs: [PERSON.github, PERSON.linkedin, PERSON.upwork].filter(Boolean),
+      knowsAbout: ['Next.js', 'React', 'Node.js', 'MongoDB', 'TypeScript', 'SaaS development', 'AI integration'],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${PERSON.siteUrl}/#service`,
+      name: `${PERSON.name} — Full-Stack Web Development`,
+      url: PERSON.siteUrl,
+      provider: { '@id': `${PERSON.siteUrl}/#person` },
+      areaServed: 'Worldwide',
+      serviceType: ['Website development', 'Web application development', 'SaaS MVP development', 'AI integration'],
+    },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${grotesk.variable} ${instrument.variable} ${jetbrains.variable}`}>
-      <body className="grain bg-graphite-950 font-sans text-ink antialiased" suppressHydrationWarning>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        {children}
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="font-sans antialiased" suppressHydrationWarning>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
+        <Analytics />
       </body>
     </html>
   )

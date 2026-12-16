@@ -1,76 +1,123 @@
 export interface Project {
-  idx: string
+  slug: string
+  name: string
   title: string
-  kind: string
-  blurb: string
-  desc: string
+  category: string
+  year: string
+  summary: string
+  problem: string
+  solution: string
+  features: { title: string; text: string }[]
+  role: string[]
   stack: string[]
   url?: string
   repo: string
-  comingSoon?: boolean
-  featured: boolean
-  year: string
-  highlight: string
-  visual: 'chat' | 'hub' | 'wave' | 'classify' | 'invoice'
+  /** Screenshot in /public/work, or 'chat' for the live HTML chat mock */
+  cover: string | 'chat'
+  tint: string
 }
 
 export const PROJECTS: Project[] = [
   {
-    idx: '01',
-    title: 'InvoicePilot AI — Get Paid Faster, Without Chasing Anyone',
-    kind: 'Full-Stack SaaS · AI Automation',
-    blurb: 'Invoicing that takes 30 seconds — then chases your own payments.',
-    desc: 'Manual invoices and awkward payment-chasing quietly eat hours of every freelancer\'s week. InvoicePilot eliminates both. Describe what you did in one plain sentence and it builds a professional, tax-ready invoice instantly — then emails it to your client and follows up automatically until you\'re paid. What used to take an hour now takes half a minute, and no payment ever slips through the cracks.',
-    stack: ['Next.js 16', 'React 19', 'Node.js · Express', 'MongoDB · Redis', 'BullMQ', 'Stripe'],
+    slug: 'invoicepilot',
+    name: 'InvoicePilot AI',
+    title: 'Invoicing SaaS that writes the invoice and chases the payment',
+    category: 'SaaS · Payments · AI',
+    year: '2026',
+    summary:
+      'Freelancers describe the job in one sentence. InvoicePilot turns it into a tax-ready PDF invoice, emails it to the client and sends reminders until it is paid.',
+    problem:
+      'Freelancers lose hours every week building invoices in spreadsheets and Word templates, then lose more chasing late payments by hand. Small mistakes in tax lines make clients send invoices back.',
+    solution:
+      'A full-stack SaaS where one plain sentence becomes a complete invoice. An AI parser fills the client, line items, rates and tax, the app renders a clean PDF, and a background job queue sends the invoice and follow-up reminders on a schedule until Stripe marks it paid.',
+    features: [
+      { title: 'Sentence to invoice', text: 'Type "40 hours of Next.js work at $95/hr for Stripe" and the form fills itself, taxes included.' },
+      { title: 'Automatic reminders', text: 'BullMQ jobs on Redis send polite follow-ups on a schedule and stop the moment the invoice is paid.' },
+      { title: 'Stripe payments', text: 'Each invoice carries a payment link; webhooks update the status in real time.' },
+      { title: 'Tax-ready PDFs', text: 'GST lines (CGST, SGST, IGST) are calculated and printed on a pixel-perfect PDF.' },
+    ],
+    role: ['Product design', 'Frontend', 'Backend & API', 'Payments', 'Deployment'],
+    stack: ['Next.js', 'React 19', 'Node.js', 'Express', 'MongoDB', 'Redis', 'BullMQ', 'Stripe'],
     url: 'https://invoicepilot-ai-sigma.vercel.app/',
     repo: 'https://github.com/Zubair-OP/invoicepilot_ai',
-    featured: true,
-    year: '2026',
-    highlight: 'One sentence in, tax-ready invoice out — paid without chasing',
-    visual: 'invoice',
+    cover: '/work/invoicepilot.png',
+    tint: '#dcefe6',
   },
   {
-    idx: '02',
-    title: 'Snitch — An Online Store That Sells While You Sleep',
-    kind: 'Full-Stack + AI',
-    blurb: 'E-commerce where an AI assistant answers shoppers and closes the sale.',
-    desc: 'Most online stores lose customers at the exact moment they have a question — and unanswered questions mean abandoned carts. Snitch answers instead. Shoppers ask anything in plain language and get instant, human-like guidance that turns browsing into buying, 24/7. Sellers run everything from one dashboard — products, orders, customers — while the AI does the selling.',
-    stack: ['MERN', 'LangChain', 'Groq API', 'SSE', 'Tailwind'],
-    repo: 'https://github.com/Zubair-OP/Backend---Cohort-2.0/tree/main/Snitch',
+    slug: 'snitch',
+    name: 'Snitch',
+    title: 'Fashion store with an AI shopping assistant',
+    category: 'E-commerce · AI',
+    year: '2026',
+    summary:
+      'A complete online clothing store where an AI assistant answers shoppers in plain language, and sellers run products, orders and customers from one dashboard.',
+    problem:
+      'Online stores lose customers at the moment they have a question about size, fit or delivery. Nobody answers, and the cart is abandoned.',
+    solution:
+      'A MERN store with a built-in shopping assistant. LangChain and the Groq API answer questions about the catalogue in real time, streamed to the shopper over server-sent events, while the admin dashboard handles the store itself.',
+    features: [
+      { title: 'AI shopping assistant', text: 'Answers product, size and order questions instantly, using the real catalogue.' },
+      { title: 'Streaming replies', text: 'Server-sent events stream each answer word by word, so it feels like a person typing.' },
+      { title: 'Seller dashboard', text: 'Products, stock, orders and customers managed in one place.' },
+      { title: 'Full checkout', text: 'Accounts, cart and order flow built end to end.' },
+    ],
+    role: ['Frontend', 'Backend & API', 'AI integration', 'Admin dashboard'],
+    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'LangChain', 'Groq API', 'SSE', 'Tailwind CSS'],
     url: 'https://backend-cohort-2-0-1-xbxh.onrender.com',
-    featured: true,
-    year: '2026',
-    highlight: 'Instant AI answers at the moment of doubt — fewer abandoned carts',
-    visual: 'chat',
+    repo: 'https://github.com/Zubair-OP/Backend---Cohort-2.0/tree/main/Snitch',
+    cover: '/work/snitch.png',
+    tint: '#f4e3b8',
   },
   {
-    idx: '03',
-    title: 'Scriber AI — From CV to Interview Shortlist',
-    kind: 'AI + Full-Stack',
-    blurb: 'Beat the resume robots. Get seen. Land the interview.',
-    desc: 'Most CVs are rejected by software before a human ever reads them — and first-job applicants lose out simply because nobody taught them the rules. Scriber AI fixes that. Enter your details and it writes a recruiter-ready CV, scores exactly how it performs against applicant-tracking filters, then rewrites every weak section until it passes. You bring the ambition; it gets you past the gatekeepers, into the interview, and one step closer to your first offer.',
-    stack: ['Next.js 15', 'TypeScript', 'MongoDB', 'OpenAI API', 'Tailwind'],
+    slug: 'scriber-ai',
+    name: 'Scriber AI',
+    title: 'AI resume builder that scores and fixes CVs for ATS filters',
+    category: 'SaaS · AI',
+    year: '2026',
+    summary:
+      'Job seekers enter their details and get a recruiter-ready CV, an ATS score, and rewrites for every weak section until it passes.',
+    problem:
+      'Most CVs are rejected by applicant-tracking software before a person reads them. First-time applicants rarely know the rules those filters use.',
+    solution:
+      'A Next.js and TypeScript app that writes the CV with the OpenAI API, scores it against ATS rules, and rewrites the sections that score low. Users keep every version in their account.',
+    features: [
+      { title: 'CV writer', text: 'Turns a short form into a complete, well-structured CV.' },
+      { title: 'ATS score', text: 'Scores keywords, structure and formatting the way filters do.' },
+      { title: 'Section rewrites', text: 'One click rewrites a weak summary or bullet list.' },
+      { title: 'Templates', text: 'Clean templates that export to PDF.' },
+    ],
+    role: ['Product design', 'Frontend', 'Backend & API', 'AI integration'],
+    stack: ['Next.js', 'TypeScript', 'MongoDB', 'OpenAI API', 'Tailwind CSS'],
     url: 'https://scriber-ai.vercel.app/',
     repo: 'https://github.com/Zubair-OP/Scriber-Ai',
-    featured: true,
-    year: '2026',
-    highlight: 'ATS-scored CV rewrites that get freshers into real interviews',
-    visual: 'hub',
+    cover: '/work/scriber.png',
+    tint: '#f6e4dc',
   },
   {
-    idx: '04',
-    title: 'AI Client Assistant — Answers While You Sleep',
-    kind: 'Client-Facing AI',
-    blurb: 'An AI assistant that replies to every client in seconds — day or night.',
-    desc: 'Never lose a client to a slow reply again. This assistant answers questions in seconds with fresh, up-to-date information pulled live from the internet — and it remembers every client it has ever spoken to, picking up each conversation exactly where it left off. Point it at your business and it becomes your front line: handling support, qualifying leads, and following up automatically, around the clock. Private, secure, and engineered to stay lightning-fast even when traffic spikes.',
-    stack: ['React', 'Node.js', 'LangChain', 'Socket.io · SSE', 'MongoDB'],
+    slug: 'ai-client-assistant',
+    name: 'AI Client Assistant',
+    title: 'Support assistant that answers clients with live web data',
+    category: 'AI · Real-time',
+    year: '2026',
+    summary:
+      'A chat assistant that answers questions in seconds with up-to-date information from the web, and remembers every client it has spoken to.',
+    problem:
+      'Small teams lose leads because replies come hours later, and every support conversation starts again from zero.',
+    solution:
+      'A React and Node.js assistant built on LangChain. It searches the web for fresh answers, stores each conversation in MongoDB so it picks up where it left off, and streams replies over Socket.io and SSE.',
+    features: [
+      { title: 'Live web answers', text: 'Searches the web and cites fresh information instead of guessing.' },
+      { title: 'Conversation memory', text: 'Each client’s history is saved, so the assistant remembers context.' },
+      { title: 'Real-time streaming', text: 'Socket.io and SSE stream replies as they are written.' },
+      { title: 'Private accounts', text: 'Sign-in and per-user history kept separate and secure.' },
+    ],
+    role: ['Frontend', 'Backend & API', 'AI integration', 'Real-time'],
+    stack: ['React', 'Node.js', 'LangChain', 'Socket.io', 'SSE', 'MongoDB'],
     url: 'https://perplexity-2-pb86.onrender.com',
     repo: 'https://github.com/Zubair-OP/Backend---Cohort-2.0/tree/main/Perplexity',
-    featured: false,
-    year: '2026',
-    highlight: 'Instant, remembered, 24/7 client conversations',
-    visual: 'wave',
+    cover: 'chat',
+    tint: '#dde6f3',
   },
 ]
 
-export const TOTAL_SHIPPED = PROJECTS.length
+export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug)

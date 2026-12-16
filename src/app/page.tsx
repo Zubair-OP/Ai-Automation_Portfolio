@@ -1,31 +1,31 @@
-import { Navbar } from '@/components/Navbar'
-import { Ticker } from '@/components/Ticker'
 import { Hero } from '@/components/sections/Hero'
+import { Work } from '@/components/sections/Work'
+import { Services } from '@/components/sections/Services'
+import { Process } from '@/components/sections/Process'
 import { About } from '@/components/sections/About'
-import { Projects } from '@/components/sections/Projects'
-import { Automation } from '@/components/sections/Automation'
-import { Skills } from '@/components/sections/Skills'
-import { Journey } from '@/components/sections/Journey'
+import { Testimonials } from '@/components/sections/Testimonials'
+import { Faq } from '@/components/sections/Faq'
 import { Contact } from '@/components/sections/Contact'
-import { Footer } from '@/components/Footer'
-import { HashSpy } from '@/components/HashSpy'
+import { FAQ } from '@/data/content'
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}
 
 export default function Home() {
   return (
     <>
-      <HashSpy />
-      <Navbar />
-      <main>
-        <Hero />
-        <Ticker />
-        <About />
-        <Projects />
-        <Automation />
-        <Skills />
-        <Journey />
-        <Contact />
-      </main>
-      <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <Hero />
+      <Work />
+      <Services />
+      <Process />
+      <About />
+      <Testimonials />
+      <Faq />
+      <Contact />
     </>
   )
 }

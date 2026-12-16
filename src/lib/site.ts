@@ -1,40 +1,53 @@
+/**
+ * Everything personal lives here. Edit this file to update the whole site.
+ */
 export const PERSON = {
   name: 'Muhammad Zubair',
-  shortName: 'Zubair',
+  firstName: 'Zubair',
   initials: 'MZ',
-  role: 'Full-Stack Developer & AI Automation Engineer',
-  tagline: 'I build full-stack web applications, AI-powered products, and automation systems that replace busywork with intelligent workflows.',
-  location: 'Pakistan · UTC+5',
+  role: 'Full-Stack Web Developer',
+  location: 'Pakistan',
+  timezone: 'Asia/Karachi',
   github: 'https://github.com/Zubair-OP',
-  githubHandle: '@Zubair-OP',
   linkedin: 'https://www.linkedin.com/in/muhammad-zubair-merndev',
-  linkedinHandle: 'in/muhammad-zubair-merndev',
   email: 'zbrlgnd@gmail.com',
   whatsappNumber: '923495573970',
   whatsappDisplay: '+92 349 5573970',
-  upworkHandle: 'Full-Stack Web Dev & AI Automation',
+  // Paste your Upwork profile URL here to show it in the footer and contact block.
+  upwork: '',
   resumePath: '/Muhammad-Zubair-Resume.pdf',
+  photo: '/zubi.jpeg',
   siteUrl: 'https://mzubair.dev',
 } as const
 
+/**
+ * Cal.com booking link, e.g. "zubair/discovery-call" (your username / event slug).
+ * Free account at https://cal.com. While empty, "Book a call" opens WhatsApp instead.
+ */
+export const CAL_LINK = ''
+
+export const whatsappUrl = (text = "Hi Zubair, I'd like to talk about a project.") =>
+  `https://wa.me/${PERSON.whatsappNumber}?text=${encodeURIComponent(text)}`
+
 export const NAV = [
-  { label: 'Home', href: '#home', id: 'home' },
-  { label: 'About', href: '#about', id: 'about' },
-  { label: 'Projects', href: '#projects', id: 'projects' },
-  { label: 'AI & Automation', href: '#automation', id: 'automation' },
-  { label: 'Skills', href: '#skills', id: 'skills' },
-  { label: 'Contact', href: '#contact', id: 'contact' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Process', href: '/#process' },
+  { label: 'About', href: '/#about' },
+  { label: 'FAQ', href: '/#faq' },
 ] as const
 
-export const STATS = [
-  { num: 5, suffix: '+', label: 'Shipped projects' },
-  { num: 10, suffix: '+', label: 'Tools in rotation' },
-  { num: 12, suffix: '+', label: 'Months building' },
-  { num: 45, suffix: '+', label: 'GitHub repos shipped' },
-] as const
-
-export const NOW = [
-  { label: 'Shipping', value: 'Snitch Ecommerce v1' },
-  { label: 'Learning', value: 'Docker + System Design' },
-  { label: 'Reading', value: 'Designing Data-Intensive Apps' },
+export const TOOLS = [
+  { name: 'Next.js', icon: 'nextjs' },
+  { name: 'React', icon: 'react' },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'Node.js', icon: 'nodejs' },
+  { name: 'MongoDB', icon: 'mongodb' },
+  { name: 'Redis', icon: 'redis' },
+  { name: 'Tailwind CSS', icon: 'tailwindcss' },
+  { name: 'Stripe', icon: 'stripe' },
+  { name: 'LangChain', icon: 'langchain' },
+  { name: 'OpenAI', icon: 'openai' },
+  { name: 'n8n', icon: 'n8n' },
+  { name: 'AWS', icon: 'aws' },
 ] as const
