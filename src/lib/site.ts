@@ -16,7 +16,7 @@ export const PERSON = {
   // Paste your Upwork profile URL here to show it in the footer and contact block.
   upwork: '',
   photo: '/zubi.jpeg',
-  siteUrl: 'https://mzubair.dev',
+  siteUrl: 'https://devzubair.me',
 } as const
 
 /**
