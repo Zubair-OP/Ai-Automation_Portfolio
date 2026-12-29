@@ -150,88 +150,27 @@ function ScriberFloat() {
   )
 }
 
-function AssistantFloat() {
-  const sources = ['shipping-policy.pdf', 'orders · #2041', 'web · dhl.com/uae']
+function DevProofFloat() {
+  const checks = [
+    ['tailwind class', true],
+    ['invoice tax', true],
+    ['old uuid import', false],
+  ] as const
   return (
     <Float className="bottom-[8%] left-[4%] w-[33%]">
-      <p className="text-[1.25cqw] font-medium text-black/50">Answer built from</p>
+      <p className="text-[1.25cqw] font-medium text-black/50">Code check</p>
       <ul className="mt-[1cqw] space-y-[0.8cqw]">
-        {sources.map((s) => (
-          <li key={s} className="flex items-center gap-[0.9cqw] rounded-[0.9cqw] bg-[#eef6f5] px-[1cqw] py-[0.6cqw] text-[1.3cqw]">
-            <span className="size-[0.9cqw] rounded-full bg-[#11b5a4]" />
-            {s}
+        {checks.map(([name, ok]) => (
+          <li key={name} className="flex items-center justify-between rounded-[0.9cqw] bg-[#f1f4ee] px-[1cqw] py-[0.6cqw] text-[1.3cqw]">
+            {name}
+            <span className={cn('font-semibold', ok ? 'text-[#1f6b3a]' : 'text-[#ab1f3c]')}>{ok ? 'Working' : 'Broken'}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-[1.2cqw] flex items-center gap-[0.8cqw] border-t border-black/[0.07] pt-[1.1cqw] text-[1.3cqw]">
-        <span className="font-semibold">Remembers</span> 12 past chats
+      <p className="mt-[1.2cqw] border-t border-black/[0.07] pt-[1.1cqw] text-[1.3cqw]">
+        <span className="font-semibold">Tested</span> with the newest packages
       </p>
     </Float>
-  )
-}
-
-/* ---------- assistant screens in HTML (the live app opens on a login page) ---------- */
-
-function AssistantDesktop() {
-  return (
-    <div className="flex aspect-[16/10] flex-col bg-[#0d0f10] text-[1.35cqw] text-[#e8eaeb]" aria-hidden>
-      <div className="flex items-center justify-between border-b border-white/10 px-[2cqw] py-[1.1cqw]">
-        <div className="flex items-center gap-[0.8cqw]">
-          <span className="grid size-[2.2cqw] place-items-center rounded-[0.5cqw] bg-[#11b5a4]/20 text-[1.1cqw] font-bold text-[#2fd3c0]">P</span>
-          <span className="font-medium">Client Assistant</span>
-        </div>
-        <span className="flex items-center gap-[0.6cqw] text-[1.15cqw] text-white/50">
-          <span className="size-[0.7cqw] rounded-full bg-[#2fd3c0]" /> Online
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col justify-end gap-[1.1cqw] overflow-hidden p-[2cqw] leading-relaxed">
-        <div className="max-w-[62%] self-end rounded-[1.6cqw] rounded-br-[0.4cqw] bg-[#11b5a4] px-[1.4cqw] py-[0.9cqw] text-[#04201d]">
-          Do you ship to Dubai, and how long does it take?
-        </div>
-        <div className="max-w-[72%] rounded-[1.6cqw] rounded-bl-[0.4cqw] bg-white/[0.07] px-[1.4cqw] py-[0.9cqw]">
-          Yes. Orders to the UAE arrive in 3 to 5 working days, and shipping is free over $80. The linen shirt you
-          asked about last week is back in stock in M.
-        </div>
-        <div className="max-w-[50%] self-end rounded-[1.6cqw] rounded-br-[0.4cqw] bg-[#11b5a4] px-[1.4cqw] py-[0.9cqw] text-[#04201d]">
-          Great, add it to my cart.
-        </div>
-        <div className="flex w-[6cqw] items-center gap-[0.5cqw] rounded-[1.6cqw] rounded-bl-[0.4cqw] bg-white/[0.07] px-[1.3cqw] py-[1.1cqw]">
-          {[0, 1, 2].map((i) => (
-            <span key={i} className="size-[0.7cqw] rounded-full bg-white/70" style={{ animation: `dot-bounce 1.2s ${i * 0.15}s infinite` }} />
-          ))}
-        </div>
-      </div>
-      <div className="m-[1.6cqw] mt-0 flex items-center justify-between rounded-[1.1cqw] border border-white/10 bg-white/[0.04] px-[1.4cqw] py-[0.9cqw] text-white/40">
-        Ask anything…
-        <span className="rounded-[0.6cqw] bg-[#11b5a4] px-[1cqw] py-[0.2cqw] font-medium text-[#04201d]">Send</span>
-      </div>
-    </div>
-  )
-}
-
-function AssistantMobile() {
-  return (
-    <div className="flex h-full flex-col bg-[#0d0f10] pt-[3.4cqw] text-[1.1cqw] text-[#e8eaeb]" aria-hidden>
-      <div className="flex items-center gap-[0.7cqw] border-b border-white/10 px-[1.3cqw] pb-[1cqw]">
-        <span className="grid size-[2cqw] place-items-center rounded-[0.5cqw] bg-[#11b5a4]/20 text-[1cqw] font-bold text-[#2fd3c0]">P</span>
-        <span className="font-medium">Assistant</span>
-      </div>
-      <div className="flex flex-1 flex-col justify-end gap-[0.8cqw] p-[1.3cqw] leading-snug">
-        <div className="max-w-[80%] self-end rounded-[1.2cqw] rounded-br-[0.3cqw] bg-[#11b5a4] px-[1cqw] py-[0.7cqw] text-[#04201d]">
-          Where is my order #2041?
-        </div>
-        <div className="max-w-[88%] rounded-[1.2cqw] rounded-bl-[0.3cqw] bg-white/[0.08] px-[1cqw] py-[0.7cqw]">
-          It left the warehouse today. Delivery is due Thursday.
-        </div>
-        <div className="max-w-[70%] self-end rounded-[1.2cqw] rounded-br-[0.3cqw] bg-[#11b5a4] px-[1cqw] py-[0.7cqw] text-[#04201d]">
-          Can I change the size?
-        </div>
-        <div className="max-w-[88%] rounded-[1.2cqw] rounded-bl-[0.3cqw] bg-white/[0.08] px-[1cqw] py-[0.7cqw]">
-          Yes, until it ships. I&rsquo;ve switched it to L for you.
-        </div>
-      </div>
-      <div className="m-[1.2cqw] mt-0 rounded-[1cqw] border border-white/10 px-[1cqw] py-[0.8cqw] text-white/40">Message…</div>
-    </div>
   )
 }
 
@@ -239,7 +178,7 @@ const ART: Record<string, { float: () => React.ReactNode; ground: string }> = {
   invoicepilot: { float: InvoiceFloat, ground: 'radial-gradient(120% 90% at 85% 0%, #f2fbf6 0%, #cfeadc 55%, #b7dfca 100%)' },
   snitch: { float: SnitchFloat, ground: 'radial-gradient(120% 90% at 85% 0%, #fdf3d6 0%, #f3dd9b 55%, #ebcd77 100%)' },
   'scriber-ai': { float: ScriberFloat, ground: 'radial-gradient(120% 90% at 85% 0%, #fdf4ef 0%, #f4dccf 55%, #ecc9b6 100%)' },
-  'ai-client-assistant': { float: AssistantFloat, ground: 'radial-gradient(120% 90% at 85% 0%, #eef3fb 0%, #d2def0 55%, #bccee8 100%)' },
+  devproof: { float: DevProofFloat, ground: 'radial-gradient(120% 90% at 85% 0%, #f6f8f1 0%, #dbe4d0 55%, #c5d3b6 100%)' },
 }
 
 export function ProjectCover({
@@ -257,7 +196,6 @@ export function ProjectCover({
 }) {
   const art = ART[project.slug]
   const Feature = art?.float
-  const isChat = project.cover === 'chat'
 
   return (
     <div
@@ -269,30 +207,22 @@ export function ProjectCover({
       {/* desktop */}
       <div className="absolute top-[9%] left-[6%] w-[70%] transition-transform duration-500 ease-out-soft group-hover:-translate-y-[0.5cqw]">
         <Browser url={project.url}>
-          {isChat ? (
-            <AssistantDesktop />
-          ) : (
-            <div className="relative aspect-[16/10]">
-              <Image src={project.cover} alt="" fill priority={priority} sizes={sizes} className="object-cover object-top" />
-            </div>
-          )}
+          <div className="relative aspect-[16/10]">
+            <Image src={project.cover} alt="" fill priority={priority} sizes={sizes} className="object-cover object-top" />
+          </div>
         </Browser>
       </div>
 
       {/* phone */}
       <div className="absolute right-[6%] bottom-[-10%] w-[23%] transition-transform duration-500 ease-out-soft group-hover:-translate-y-[1.2cqw]">
         <Phone>
-          {isChat ? (
-            <AssistantMobile />
-          ) : (
-            <Image
-              src={project.cover.replace(/\.(png|webp)$/, '-mobile.webp')}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 180px, 30vw"
-              className="object-cover object-top"
-            />
-          )}
+          <Image
+            src={project.cover.replace(/\.(png|webp)$/, '-mobile.webp')}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 180px, 30vw"
+            className="object-cover object-top"
+          />
         </Phone>
       </div>
 

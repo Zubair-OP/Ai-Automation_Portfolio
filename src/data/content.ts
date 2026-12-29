@@ -91,10 +91,10 @@ export interface SolvedRequest {
 
 export const SOLVED: SolvedRequest[] = [
   {
-    you: 'I need an AI chatbot trained on my business info that answers customers 24/7.',
-    me: 'I\u2019ve built that. My AI Client Assistant answers with live data and remembers every customer it talks to.',
-    linkLabel: 'See AI Client Assistant',
-    href: '/work/ai-client-assistant',
+    you: 'We check the same things by hand every day. Can that run on its own?',
+    me: 'Yes. DevProof tests the code in every tutorial on a schedule and marks what is broken, with nobody pressing a button.',
+    linkLabel: 'See DevProof',
+    href: '/work/devproof',
   },
   {
     you: 'Can you build an online store where customers get answers before they leave the cart?',

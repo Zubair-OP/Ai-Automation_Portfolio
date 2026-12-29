@@ -12,8 +12,8 @@ export interface Project {
   stack: string[]
   url?: string
   repo: string
-  /** Screenshot in /public/work, or 'chat' for the live HTML chat mock */
-  cover: string | 'chat'
+  /** Desktop screenshot in /public/work. The phone one has the same name plus -mobile */
+  cover: string
   tint: string
 }
 
@@ -94,29 +94,29 @@ export const PROJECTS: Project[] = [
     tint: '#f6e4dc',
   },
   {
-    slug: 'ai-client-assistant',
-    name: 'AI Client Assistant',
-    title: 'Support assistant that answers clients with live web data',
-    category: 'AI · Real-time',
+    slug: 'devproof',
+    name: 'DevProof',
+    title: 'Blogging platform that tests the code in every tutorial',
+    category: 'Developer platform · Automation',
     year: '2026',
     summary:
-      'A chat assistant that answers questions in seconds with up-to-date information from the web, and remembers every client it has spoken to.',
+      'Developers publish tutorials with code that readers can run inside the post. DevProof runs that code again on a nightly schedule and shows a badge: Working or Broken.',
     problem:
-      'Small teams lose leads because replies come hours later, and every support conversation starts again from zero.',
+      'Coding tutorials get old. A package releases a new version, the example stops working, and neither the reader nor the author finds out. Readers lose time on code that can no longer run.',
     solution:
-      'A React and Node.js assistant built on LangChain. It searches the web for fresh answers, stores each conversation in MongoDB so it picks up where it left off, and streams replies over Socket.io and SSE.',
+      'A full-stack platform with a Next.js site, an Express API and a PostgreSQL database. Authors write in a Markdown editor, and readers edit and run the examples in the browser. A scheduled job runs each example in its own locked-down Docker container with the newest package versions, then updates the badge with the versions, the error and the check history. An example must fail twice in the same run before it is marked Broken.',
     features: [
-      { title: 'Live web answers', text: 'Searches the web and cites fresh information instead of guessing.' },
-      { title: 'Conversation memory', text: 'Each client’s history is saved, so the assistant remembers context.' },
-      { title: 'Real-time streaming', text: 'Socket.io and SSE stream replies as they are written.' },
-      { title: 'Private accounts', text: 'Sign-in and per-user history kept separate and secure.' },
+      { title: 'Code that runs in the post', text: 'Readers change and run JavaScript examples on the page. The author’s original never changes.' },
+      { title: 'Scheduled code checks', text: 'Each example is tested with the newest packages and gets a badge with the time, versions and any error.' },
+      { title: 'Safe sandbox', text: 'Every check gets a new container with no network, no secrets, 256 MB of memory and a 10-second limit.' },
+      { title: 'Writing and community', text: 'Live preview, autosave and version history for authors. Search, comments, likes and bookmarks for readers.' },
     ],
-    role: ['Frontend', 'Backend & API', 'AI integration', 'Real-time'],
-    stack: ['React', 'Node.js', 'LangChain', 'Socket.io', 'SSE', 'MongoDB'],
-    url: 'https://perplexity-2-pb86.onrender.com',
-    repo: 'https://github.com/Zubair-OP/Backend---Cohort-2.0/tree/main/Perplexity',
-    cover: 'chat',
-    tint: '#dde6f3',
+    role: ['Product design', 'Frontend', 'Backend & API', 'Automation & sandbox', 'Testing', 'Deployment'],
+    stack: ['Next.js', 'TypeScript', 'Express', 'PostgreSQL', 'Docker', 'Prisma', 'Supabase', 'Redis', 'GitHub Actions', 'Playwright'],
+    url: 'https://devproof.devzubair.me',
+    repo: 'https://github.com/Zubair-OP/devproof',
+    cover: '/work/devproof.webp',
+    tint: '#e3e8dc',
   },
 ]
 
