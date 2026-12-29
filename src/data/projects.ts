@@ -109,9 +109,9 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'TypeScript', 'MongoDB', 'Gen AI SDK', 'Tailwind CSS'],
     url: 'https://scriber-ai.vercel.app/',
     repo: 'https://github.com/Zubair-OP/Scriber-Ai',
-    cover: '/work/scriber.webp',
+    cover: '/work/scriber-ai.webp',
     shots: [
-      { src: '/work/scriber-ai/templates.webp', caption: 'Six templates that filters can read, shown as the builder prints them', width: 2160, height: 1350 },
+      { src: '/work/scriber-ai/all-templates.webp', caption: 'Six templates, each one readable by ATS filters', width: 2160, height: 1350 },
       { src: '/work/scriber-ai/score.webp', caption: 'The ATS score, with what passes and what to fix', width: 2160, height: 1350 },
       { src: '/work/scriber-ai/preview.webp', caption: 'Full-page preview of a finished CV', width: 2160, height: 1350 },
       { src: '/work/scriber-ai/pricing.webp', caption: 'Free, Pro and Premium plans', width: 2160, height: 1350 },
