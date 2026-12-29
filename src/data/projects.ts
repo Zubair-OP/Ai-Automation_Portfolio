@@ -1,3 +1,11 @@
+/** One real screen of a product, shown in the case-study gallery */
+export interface Shot {
+  src: string
+  caption: string
+  width: number
+  height: number
+}
+
 export interface Project {
   slug: string
   name: string
@@ -14,6 +22,7 @@ export interface Project {
   repo: string
   /** Desktop screenshot in /public/work. The phone one has the same name plus -mobile */
   cover: string
+  shots: Shot[]
   tint: string
 }
 
@@ -41,6 +50,11 @@ export const PROJECTS: Project[] = [
     url: 'https://invoicepilot-ai-sigma.vercel.app/',
     repo: 'https://github.com/Zubair-OP/invoicepilot_ai',
     cover: '/work/invoicepilot.webp',
+    shots: [
+      { src: '/work/invoicepilot/features.webp', caption: 'What is open, what is late, and reminders that send themselves', width: 2160, height: 1350 },
+      { src: '/work/invoicepilot/tax.webp', caption: 'Tax worked out line by line, and three PDF templates', width: 2160, height: 1350 },
+      { src: '/work/invoicepilot/pricing.webp', caption: 'Three plans, from free to unlimited invoices', width: 2160, height: 1350 },
+    ],
     tint: '#dcefe6',
   },
   {
@@ -66,6 +80,11 @@ export const PROJECTS: Project[] = [
     url: 'https://backend-cohort-2-0-1-xbxh.onrender.com',
     repo: 'https://github.com/Zubair-OP/Backend---Cohort-2.0/tree/main/Snitch',
     cover: '/work/snitch.webp',
+    shots: [
+      { src: '/work/snitch/collection.webp', caption: 'The shop page, with new arrivals and prices', width: 2160, height: 1350 },
+      { src: '/work/snitch/product.webp', caption: 'Product page with colour variants and stock', width: 2160, height: 1350 },
+      { src: '/work/snitch/assistant.webp', caption: 'The AI assistant answering a shopper’s question', width: 2160, height: 1350 },
+    ],
     tint: '#f4e3b8',
   },
   {
@@ -91,6 +110,12 @@ export const PROJECTS: Project[] = [
     url: 'https://scriber-ai.vercel.app/',
     repo: 'https://github.com/Zubair-OP/Scriber-Ai',
     cover: '/work/scriber.webp',
+    shots: [
+      { src: '/work/scriber-ai/templates.webp', caption: 'Six templates that filters can read, shown as the builder prints them', width: 2160, height: 1350 },
+      { src: '/work/scriber-ai/writing.webp', caption: 'Rewrites, the ATS score and skill suggestions', width: 2160, height: 1350 },
+      { src: '/work/scriber-ai/steps.webp', caption: 'The step-by-step form for each section of the CV', width: 2160, height: 1350 },
+      { src: '/work/scriber-ai/pricing.webp', caption: 'Free, Pro and Premium plans', width: 2160, height: 1350 },
+    ],
     tint: '#f6e4dc',
   },
   {
@@ -116,6 +141,11 @@ export const PROJECTS: Project[] = [
     url: 'https://devproof.devzubair.me',
     repo: 'https://github.com/Zubair-OP/devproof',
     cover: '/work/devproof.webp',
+    shots: [
+      { src: '/work/devproof/broken-post.webp', caption: 'A broken example, with the versions, the error and the last checks', width: 1280, height: 900 },
+      { src: '/work/devproof/editor.webp', caption: 'The editor: Markdown on the left, the finished post on the right', width: 1280, height: 760 },
+      { src: '/work/devproof/dark.webp', caption: 'The home page in dark mode', width: 2160, height: 1350 },
+    ],
     tint: '#e3e8dc',
   },
 ]

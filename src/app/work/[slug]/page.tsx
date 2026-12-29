@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BookCall } from '@/components/BookCall'
 import { ProjectCover } from '@/components/ProjectCover'
+import { ProjectGallery } from '@/components/ProjectGallery'
 import { PROJECTS, getProject } from '@/data/projects'
 import { PERSON } from '@/lib/site'
 
@@ -117,6 +118,10 @@ export default async function CaseStudy({ params }: Params) {
           <section aria-labelledby="solution">
             <h2 id="solution" className="text-2xl font-semibold sm:text-3xl">What I built</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{p.solution}</p>
+          </section>
+          <section aria-labelledby="screens">
+            <h2 id="screens" className="text-2xl font-semibold sm:text-3xl">Inside the product</h2>
+            <ProjectGallery name={p.name} shots={p.shots} />
           </section>
           <section aria-labelledby="features">
             <h2 id="features" className="text-2xl font-semibold sm:text-3xl">Key features</h2>
