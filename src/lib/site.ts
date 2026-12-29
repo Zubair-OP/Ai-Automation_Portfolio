@@ -46,7 +46,7 @@ export const TOOLS = [
   { name: 'Tailwind CSS', icon: 'tailwindcss' },
   { name: 'Stripe', icon: 'stripe' },
   { name: 'LangChain', icon: 'langchain' },
-  { name: 'OpenAI', icon: 'openai' },
+  { name: 'Express', icon: 'express' },
   { name: 'n8n', icon: 'n8n' },
   { name: 'AWS', icon: 'aws' },
 ] as const

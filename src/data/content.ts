@@ -70,7 +70,7 @@ export const FAQ = [
   },
   {
     q: 'Which technologies do you use?',
-    a: 'Next.js and React for the frontend, Node.js and Express for APIs, MongoDB, Redis and Postgres for data, Stripe for payments, and LangChain with OpenAI or Groq for AI features.',
+    a: 'Next.js and React for the frontend, Node.js and Express for APIs, MongoDB, Redis and Postgres for data, Stripe for payments, and LangChain for AI features.',
   },
   {
     q: 'What happens after launch?',

@@ -68,7 +68,7 @@ export const PROJECTS: Project[] = [
     problem:
       'Online stores lose customers at the moment they have a question about size, fit or delivery. Nobody answers, and the cart is abandoned.',
     solution:
-      'A MERN store with a built-in shopping assistant. LangChain and the Groq API answer questions about the catalogue in real time, streamed to the shopper over server-sent events, while the admin dashboard handles the store itself.',
+      'A MERN store with a built-in shopping assistant. It is built with LangChain and answers questions about the catalogue in real time, streamed to the shopper over server-sent events, while the admin dashboard handles the store itself.',
     features: [
       { title: 'AI shopping assistant', text: 'Answers product, size and order questions instantly, using the real catalogue.' },
       { title: 'Streaming replies', text: 'Server-sent events stream each answer word by word, so it feels like a person typing.' },
@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
       { title: 'Full checkout', text: 'Accounts, cart and order flow built end to end.' },
     ],
     role: ['Frontend', 'Backend & API', 'AI integration', 'Admin dashboard'],
-    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'LangChain', 'Groq API', 'SSE', 'Tailwind CSS'],
+    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'LangChain', 'SSE', 'Tailwind CSS'],
     url: 'https://backend-cohort-2-0-1-xbxh.onrender.com',
     repo: 'https://github.com/Zubair-OP/Backend---Cohort-2.0/tree/main/Snitch',
     cover: '/work/snitch.webp',
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
     problem:
       'Most CVs are rejected by applicant-tracking software before a person reads them. First-time applicants rarely know the rules those filters use.',
     solution:
-      'A Next.js and TypeScript app that writes the CV with the Gemini API, scores it against ATS rules, and rewrites the sections that score low. Users keep every version in their account.',
+      'A Next.js and TypeScript app that writes the CV with AI, scores it against ATS rules, and rewrites the sections that score low. Users keep every version in their account.',
     features: [
       { title: 'CV writer', text: 'Turns a short form into a complete, well-structured CV.' },
       { title: 'ATS score', text: 'Scores keywords, structure and formatting the way filters do.' },
@@ -106,14 +106,14 @@ export const PROJECTS: Project[] = [
       { title: 'Templates', text: 'Clean templates that export to PDF.' },
     ],
     role: ['Product design', 'Frontend', 'Backend & API', 'AI integration'],
-    stack: ['Next.js', 'TypeScript', 'MongoDB', 'Gemini API', 'Tailwind CSS'],
+    stack: ['Next.js', 'TypeScript', 'MongoDB', 'Gen AI SDK', 'Tailwind CSS'],
     url: 'https://scriber-ai.vercel.app/',
     repo: 'https://github.com/Zubair-OP/Scriber-Ai',
     cover: '/work/scriber.webp',
     shots: [
       { src: '/work/scriber-ai/templates.webp', caption: 'Six templates that filters can read, shown as the builder prints them', width: 2160, height: 1350 },
-      { src: '/work/scriber-ai/writing.webp', caption: 'Rewrites, the ATS score and skill suggestions', width: 2160, height: 1350 },
-      { src: '/work/scriber-ai/steps.webp', caption: 'The step-by-step form for each section of the CV', width: 2160, height: 1350 },
+      { src: '/work/scriber-ai/score.webp', caption: 'The ATS score, with what passes and what to fix', width: 2160, height: 1350 },
+      { src: '/work/scriber-ai/preview.webp', caption: 'Full-page preview of a finished CV', width: 2160, height: 1350 },
       { src: '/work/scriber-ai/pricing.webp', caption: 'Free, Pro and Premium plans', width: 2160, height: 1350 },
     ],
     tint: '#f6e4dc',
