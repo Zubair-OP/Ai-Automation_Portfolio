@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
     problem:
       'Most CVs are rejected by applicant-tracking software before a person reads them. First-time applicants rarely know the rules those filters use.',
     solution:
-      'A Next.js and TypeScript app that writes the CV with the OpenAI API, scores it against ATS rules, and rewrites the sections that score low. Users keep every version in their account.',
+      'A Next.js and TypeScript app that writes the CV with the Gemini API, scores it against ATS rules, and rewrites the sections that score low. Users keep every version in their account.',
     features: [
       { title: 'CV writer', text: 'Turns a short form into a complete, well-structured CV.' },
       { title: 'ATS score', text: 'Scores keywords, structure and formatting the way filters do.' },
@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
       { title: 'Templates', text: 'Clean templates that export to PDF.' },
     ],
     role: ['Product design', 'Frontend', 'Backend & API', 'AI integration'],
-    stack: ['Next.js', 'TypeScript', 'MongoDB', 'OpenAI API', 'Tailwind CSS'],
+    stack: ['Next.js', 'TypeScript', 'MongoDB', 'Gemini API', 'Tailwind CSS'],
     url: 'https://scriber-ai.vercel.app/',
     repo: 'https://github.com/Zubair-OP/Scriber-Ai',
     cover: '/work/scriber.webp',
